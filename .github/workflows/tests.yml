@@ -48,7 +48,7 @@ jobs:
           sudo apt-get install -y exuberant-ctags
 
       - name: Setup compiler
-        uses: aminya/setup-cpp@15a6bd8cf39030f88b5da3d203a829ec4eea4955 # v1.10.1
+        uses: aminya/setup-cpp@3006fc52cbd7f8c3cfe211a20e77b9c096d0a010 # v1.11.0
         with:
           compiler: ${{ matrix.compiler }}
           gcovr: "8.8"
@@ -79,7 +79,7 @@ jobs:
           gcovr --config .github/gcovr.cfg --fail-under-line 30 --delete --xml coverage.xml
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
